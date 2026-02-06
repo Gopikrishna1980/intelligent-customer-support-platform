@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+*/node_modules/
+**/node_modules/
+
+# Build outputs
+target/
+*/target/
+dist/
+*/dist/
+build/
+*/build/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.local
+*.env
+
+# Logs
+logs/
+*.log
+
+# Test coverage
+coverage/
+
+# Docker volumes
+volumes/

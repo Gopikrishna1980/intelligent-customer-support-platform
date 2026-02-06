@@ -1,0 +1,60 @@
+package com.support.ticket.model;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.relational.core.mapping.Table;
+
+import java.time.LocalDateTime;
+
+@Table("tickets")
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class Ticket {
+
+    @Id
+    private Long id;
+
+    private String title;
+
+    private String description;
+
+    private Status status;
+
+    private Priority priority;
+
+    private String category;
+
+    private Long userId;
+
+    private Long agentId;
+
+    @CreatedDate
+    private LocalDateTime createdAt;
+
+    @LastModifiedDate
+    private LocalDateTime updatedAt;
+
+    private LocalDateTime resolvedAt;
+
+    public enum Status {
+        OPEN,
+        IN_PROGRESS,
+        WAITING_FOR_CUSTOMER,
+        RESOLVED,
+        CLOSED
+    }
+
+    public enum Priority {
+        LOW,
+        MEDIUM,
+        HIGH,
+        CRITICAL
+    }
+}

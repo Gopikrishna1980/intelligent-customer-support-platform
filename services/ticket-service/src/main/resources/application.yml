@@ -1,0 +1,73 @@
+spring:
+  application:
+    name: ticket-service
+
+  r2dbc:
+    url: r2dbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:support_db}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+    pool:
+      initial-size: 10
+      max-size: 20
+
+  cloud:
+    gcp:
+      project-id: ${GCP_PROJECT_ID:your-project-id}
+      pubsub:
+        enabled: ${PUBSUB_ENABLED:false}
+        emulator-host: ${PUBSUB_EMULATOR_HOST:localhost:8085}
+
+server:
+  port: ${PORT:8002}
+
+logging:
+  level:
+    root: INFO
+    com.support.ticket: ${LOG_LEVEL:DEBUG}
+    org.springframework.r2dbc: ${LOG_LEVEL:DEBUG}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+
+  r2dbc:
+    url: r2dbc:postgresql://postgres:5432/support_db
+
+  cloud:
+    gcp:
+      pubsub:
+        emulator-host: localhost:8085
+
+server:
+  port: 8002
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+  cloud:
+    gcp:
+      pubsub:
+        enabled: true
+
+logging:
+  level:
+    root: WARN
+    com.support.ticket: INFO
